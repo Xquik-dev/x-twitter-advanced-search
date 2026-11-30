@@ -218,7 +218,7 @@ We leave out `near:` because its results were inconsistent in our tests.
 | `source:` | Posts sent from the named app. | `nasa source:Twitter_for_iPhone` | 2026-11-23 |
 | `geocode:` | Posts near a latitude & longitude. | `coffee geocode:35.6762,139.6503,10km` | 2026-11-23 |
 | `within:` | The radius of a search near a place. | `coffee near:tokyo within:10km` | 2026-11-23 |
-| `card_name:` | Posts with a card of the named type, such as a poll. | `vote card_name:poll2choice_text_only` | 2026-11-23 |
+| `card_name:` | Posts with a card of the named type, such as a poll. | `vote card_name:poll2choice_text_only` | 2026-11-16 |
 
 ## Run these searches through an API
 

@@ -614,9 +614,9 @@
       "operator": "card_name:",
       "does": "Posts with a card of the named type, such as a poll.",
       "example": "vote card_name:poll2choice_text_only",
-      "latest": true,
+      "latest": false,
       "top": false,
-      "verified": "2026-11-23"
+      "verified": "2026-11-16"
     }
   ]
 }
