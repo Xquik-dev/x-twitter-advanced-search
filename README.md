@@ -1,4 +1,4 @@
-# Twitter advanced search operators for X
+# Twitter Advanced Search Operators for X
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -8,8 +8,7 @@ Xquik's X (Twitter) API takes these search operators too.
 Use Xquik's Twitter advanced search operators to find tweets & posts on X (Twitter).
 They work in X (Twitter) advanced search, in the search box & through an API.
 
-Xquik is the world's fastest and cheapest X (Twitter) scraper service.
-It returns the most complete X (Twitter) data.
+Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 Xquik is independent and not affiliated with X Corp.
