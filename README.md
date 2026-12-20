@@ -1,8 +1,9 @@
 # Twitter Advanced Search Operators for X
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-Xquik's API takes these search operators too.
+Xquik's X (Twitter) API takes these search operators too.
 
 Use Xquik's Twitter advanced search operators to find tweets & posts on X (Twitter).
 They work in X (Twitter) advanced search, in the search box & through an API.
@@ -176,7 +177,8 @@ A filter keeps 1 kind of post. Write `filter:` & a name, such as
 
 ## Twitter search by date to find old tweets
 
-This search returns an account's posts from 1 month.
+Use `since:` and `until:` to search Twitter by date and find old tweets.
+This search returns 1 account's posts from 1 month.
 
 ```text
 from:NASA since:2026-09-01 until:2026-10-01
@@ -237,6 +239,11 @@ You pay only for delivered, unique posts that match your filters.
 - [operators.json](operators.json) holds the same data for scripts.
 
 ## Questions
+
+### How do I search Twitter by date?
+
+Add `since:YYYY-MM-DD` and `until:YYYY-MM-DD` to your X (Twitter) search query.
+Set `until:` to the next day because `until:` excludes that date.
 
 ### Do I need an X (Twitter) developer account?
 
