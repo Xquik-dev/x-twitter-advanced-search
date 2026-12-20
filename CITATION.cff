@@ -3,9 +3,10 @@ message: If you use this list of Twitter advanced search operators, cite it as b
 type: dataset
 title: Twitter advanced search operators for X
 abstract: >-
-  Twitter advanced search operators for X, each tested on X with a dated
-  example in the Latest & Top tabs. operators.json holds the same list for
-  scripts. Xquik runs every example again each week.
+  Twitter advanced search operators for X (Twitter) to search tweets by date.
+  Each operator has a tested example in the Latest & Top tabs.
+  The operators.json file holds the same list for scripts.
+  Xquik verifies every example by hand.
 authors:
   - name: Xquik
     website: https://xquik.com
@@ -13,6 +14,8 @@ url: https://github.com/Xquik-dev/x-twitter-advanced-search
 repository-code: https://github.com/Xquik-dev/x-twitter-advanced-search
 license: MIT
 keywords:
+  - twitter search
+  - x search
   - twitter advanced search
   - x advanced search
   - twitter search operators
