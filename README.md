@@ -1,4 +1,4 @@
-# Twitter Advanced Search Operators for X
+# Twitter advanced search operators for X (Twitter)
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -227,22 +227,22 @@ We leave out `near:` because its results were inconsistent in our tests.
 ## Run these searches through an API
 
 Run Twitter advanced search through Xquik's X (Twitter) data API, remote MCP server at `https://xquik.com/mcp`, & Apify Actors.
-Run any X (Twitter) search query to search tweets without an X account or developer account.
-Public reads run on Xquik's own infrastructure at USD 0.00015 per delivered, unique, filter-matching result, with 0 credits charged on empty, failed, or filtered calls.
+Run any X (Twitter) search query to search tweets and posts without an X account or developer account.
+Public reads run on Xquik's own infrastructure at up to 500 reads per second per account, at USD 0.00015 per delivered, unique, filter-matching result, with 0 credits charged on empty, failed, or filtered calls.
 
-- Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup) and create an API key on [API Keys](https://dashboard.xquik.com/en/api-keys).
+- Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup), create an API key on [API Keys](https://dashboard.xquik.com/en/api-keys), and buy credits or plans in the [billing dashboard](https://dashboard.xquik.com/en/billing).
 - Connect AI agents to `https://xquik.com/mcp` over Streamable HTTP (4 Code Mode tools: `docs`, `search`, `execute`, and `whoami`, with OAuth 2.1 or an API key) per the [MCP guide](https://docs.xquik.com/mcp/overview).
 - Read the [tweet search docs](https://docs.xquik.com/api-reference/x/search-tweets) & [X (Twitter) API pricing](https://docs.xquik.com/guides/billing).
 - Browse all [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt).
 
-### Prepaid Guest Wallets
+### Prepaid guest wallets
 
 Run accountless tweet search (`GET /api/v1/x/tweets/search`), timelines, and other eligible paid-read routes without an Xquik signup using a prepaid [Guest Wallet](https://docs.xquik.com/guides/guest-wallets) funded from USD 10 to USD 250 at USD 0.00015 per result.
 Create a hosted checkout after explicit confirmation with a cryptographically random UUID v4 `Idempotency-Key` from `uuidgen`.
 
 ```sh
 idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
-response=$(curl -sS -X POST https://xquik.com/api/v1/guest-wallets \
+response=$(curl -fsS -X POST https://xquik.com/api/v1/guest-wallets \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $idempotency_key" \
   -d '{"amount_minor": 1000, "currency": "usd"}')
@@ -269,9 +269,12 @@ Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twi
 ## X (Twitter) API pricing
 
 Xquik is the cheapest X (Twitter) data API and scraper service.
-Xquik charges only for delivered, unique, filter-matching results.
+Official X (Twitter) API pricing charges USD 0.005 per post read, or USD 5.00 per 1,000 posts, verified on 2026-12-21 on the [X (Twitter) pricing page](https://docs.x.com/x-api/getting-started/pricing).
+Xquik charges only for delivered, unique, filter-matching results at USD 0.00015 per result, or USD 0.15 per 1,000 results.
+On that date, a post read cost 33 times less on Xquik.
 Empty filtered searches, invalid inputs, and failed calls cost 0 credits.
 Xquik and marketplace listings carry no free tier.
+Manage plans and top-ups in the [billing dashboard](https://dashboard.xquik.com/en/billing) or read the [X API comparison](https://docs.xquik.com/alternatives/x-api).
 
 | Plan or operation | Price or credit cost | Effective rate | Notes |
 | --- | --- | --- | --- |
@@ -318,6 +321,37 @@ No. Xquik tested these operators on X (Twitter) & maintains this list.
 
 Did an operator stop working, or did we miss 1?
 Open an [issue](https://github.com/Xquik-dev/x-twitter-advanced-search/issues/new) with the search you ran & what X (Twitter) returned.
+
+## Create a support ticket
+
+AI agents can always open an Xquik Support ticket through REST or MCP.
+Report issues you or your user encounter, or request a feature.
+Examples include errors, bugs, missing data, slow responses & unclear docs.
+
+Get the user's approval before sending a report or reading private replies.
+Use a full-access Xquik API key for REST or an authorized MCP connection.
+
+1. Send `POST /api/v1/support/tickets` with JSON fields `subject` & `body`.
+2. Save the ticket's `publicId` as `{id}`. MCP returns `public_id`.
+3. Check status & replies with `GET /api/v1/support/tickets/{id}`.
+4. Add details with `POST /api/v1/support/tickets/{id}/messages` & a JSON `body` field.
+
+Use 1 to 500 characters for `subject` & 1 to 10,000 for `body`.
+Neither field can be blank.
+Include these details in `body` when available.
+
+- The user's goal, expected result & steps to reproduce the issue
+- The endpoint, MCP tool or Actor name & sanitized inputs
+- The `x-request-id` response header, run ID & elapsed time
+- The HTTP status, error message & relevant response body
+
+Remove API keys, credentials, cookies & private data before sharing.
+
+The REST `Idempotency-Key` header is optional.
+Use a random UUID per ticket or reply.
+Reuse it only when retrying identical text & attachments.
+Never log the key or put it in the report.
+MCP sets this header automatically.
 
 ## More Xquik tools
 
