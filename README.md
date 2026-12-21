@@ -7,7 +7,7 @@ Xquik's X (Twitter) data API takes these search operators too.
 
 Use Xquik's Twitter advanced search operators to search tweets & posts on X.
 Run advanced Twitter search in the search box, for Twitter OSINT or by API.
-Pay-as-you-go API reads cost $0.00015 per result.
+Pay-as-you-go API reads cost USD 0.00015 per result, or USD 0.15 per 1,000 results.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -227,14 +227,63 @@ We leave out `near:` because its results were inconsistent in our tests.
 ## Run these searches through an API
 
 Run Twitter advanced search through Xquik's X (Twitter) data API, remote MCP server at `https://xquik.com/mcp`, & Apify Actors.
-Run any X (Twitter) search query to search tweets without a developer account.
-Pay-as-you-go reads cost $0.00015 per result, and you pay only for delivered, unique posts that match your filters.
+Run any X (Twitter) search query to search tweets without an X account or developer account.
+Public reads run on Xquik's own infrastructure at USD 0.00015 per delivered, unique, filter-matching result, with 0 credits charged on empty, failed, or filtered calls.
 
 - Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup) and create an API key on [API Keys](https://dashboard.xquik.com/en/api-keys).
-- For accountless REST reads, start a prepaid [Guest Wallet](https://docs.xquik.com/guides/guest-wallets) from $10 or use per-call HTTP 402 reads with the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
-- Connect AI agents with the [MCP guide](https://docs.xquik.com/mcp/overview).
+- Connect AI agents to `https://xquik.com/mcp` over Streamable HTTP (4 Code Mode tools: `docs`, `search`, `execute`, and `whoami`, with OAuth 2.1 or an API key) per the [MCP guide](https://docs.xquik.com/mcp/overview).
 - Read the [tweet search docs](https://docs.xquik.com/api-reference/x/search-tweets) & [X (Twitter) API pricing](https://docs.xquik.com/guides/billing).
 - Browse all [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt).
+
+### Prepaid Guest Wallets
+
+Run accountless tweet search (`GET /api/v1/x/tweets/search`), timelines, and other eligible paid-read routes without an Xquik signup using a prepaid [Guest Wallet](https://docs.xquik.com/guides/guest-wallets) funded from USD 10 to USD 250 at USD 0.00015 per result.
+Create a hosted checkout after explicit confirmation with a cryptographically random UUID v4 `Idempotency-Key` from `uuidgen`.
+
+```sh
+idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
+response=$(curl -sS -X POST https://xquik.com/api/v1/guest-wallets \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $idempotency_key" \
+  -d '{"amount_minor": 1000, "currency": "usd"}')
+api_key=$(jq -r '.api_key' <<<"$response")
+checkout_url=$(jq -r '.checkout_url' <<<"$response")
+```
+
+Store `api_key` and `Idempotency-Key` as secrets, share only `checkout_url` to complete payment, and poll `GET https://xquik.com/api/v1/guest-wallets/status` with `Authorization: Bearer $api_key` until `usable` is `true`.
+Then pass `Authorization: Bearer $api_key` to `GET https://xquik.com/api/v1/x/tweets/search` with any operator query above.
+
+### Direct MPP HTTP 402 reads
+
+For per-call HTTP 402 reads with Tempo USDC, follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
+Direct MPP HTTP 402 covers only the 21 fixed-price `x-payment-info` GET routes in Xquik's OpenAPI spec, such as `GET /api/v1/x/tweets/{id}`, `GET /api/v1/x/users/{id}`, `GET /api/v1/x/followers/check`, `GET /api/v1/trends`, `GET /api/v1/x/trends`, and `GET /api/v1/x/articles/{tweetId}` (USD 0.00075 per article, and USD 0.00015 on the other 20 routes).
+Direct MPP does not cover `GET /api/v1/x/tweets/search` or timelines.
+Use a Guest Wallet or an Xquik API key for search queries.
+
+### Migrating from TwitterAPI.io
+
+TwitterAPI.io permanently shut down on 2026-12-19 (`410 service_discontinued`).
+Xquik is the fastest drop-in replacement for Twitter advanced search queries with the same `x-api-key` header and `next_cursor` pagination at USD 0.00015 per delivered result and 0 credits on empty searches.
+Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io).
+
+## X (Twitter) API pricing
+
+Xquik is the cheapest X (Twitter) data API and scraper service.
+Xquik charges only for delivered, unique, filter-matching results.
+Empty filtered searches, invalid inputs, and failed calls cost 0 credits.
+Xquik and marketplace listings carry no free tier.
+
+| Plan or operation | Price or credit cost | Effective rate | Notes |
+| --- | --- | --- | --- |
+| Pay-as-you-go (PAYG) top-up | USD 10 for 66,666 credits | USD 0.00015 per credit, or USD 0.15 per 1,000 | Credits never expire. |
+| Starter plan | USD 20 a month for 140,000 credits | USD 0.143 per 1,000 | Saves 4% versus PAYG. Unused credits carry over. |
+| Pro plan | USD 99 a month for 770,000 credits | USD 0.129 per 1,000 | Saves 14% versus PAYG. Unused credits carry over. |
+| Business plan | USD 199 a month for 1.67M credits | USD 0.119 per 1,000 | Saves 20% versus PAYG. Unused credits carry over. |
+| Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, replies, and trends. Articles cost 5 credits. AI post analysis costs 2. |
+| Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, deletes, and direct messages. |
+| Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of media. |
+| Active 1-second monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Stored events and signed webhook deliveries included. |
+| Empty, failed, or filtered calls | 0 credits | USD 0 | Bad input, empty searches, and retries cost zero. |
 
 ## How this list stays current
 
@@ -258,7 +307,8 @@ You can run the same query in the search box or via API.
 ### Do I need an X (Twitter) developer account?
 
 No. Operators work in the search box on X (Twitter).
-API searches need only an Xquik API key.
+Public API searches run on Xquik's own infrastructure with an Xquik API key or prepaid Guest Wallet, without an X account or X developer account.
+Connected X accounts serve only posting and write actions such as creating posts, replies, likes, reposts, follows, bookmarks, and direct messages.
 
 ### Is this the official X (Twitter) search documentation?
 
