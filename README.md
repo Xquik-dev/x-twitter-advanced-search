@@ -5,7 +5,7 @@
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 Xquik's X (Twitter) API takes these search operators too.
 
-Use Xquik's X (Twitter) advanced search operators to search tweets & posts.
+Use Xquik's Twitter advanced search operators to search tweets & posts on X.
 Run advanced Twitter search in the search box, for Twitter OSINT or by API.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
@@ -225,7 +225,7 @@ We leave out `near:` because its results were inconsistent in our tests.
 
 ## Run these searches through an API
 
-Use Xquik's REST API, MCP server & Apify Actors for Twitter OSINT jobs.
+Run Twitter advanced search through Xquik's REST API, MCP server & Apify Actors.
 Run any X (Twitter) search query to search tweets without a developer account.
 You pay only for delivered, unique posts that match your filters.
 
@@ -271,7 +271,7 @@ Open an [issue](https://github.com/Xquik-dev/x-twitter-advanced-search/issues/ne
 - [X (Twitter) scraper API & X (Twitter) MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST & Skill setup.
 - X (Twitter) API SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Python](https://github.com/Xquik-dev/x-twitter-scraper-python), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go) & [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby).
 - X (Twitter) API SDKs for [Java](https://github.com/Xquik-dev/x-twitter-scraper-java), [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp) & [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php).
-- [X (Twitter) CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) & [X (Twitter) API alternative skill](https://github.com/Xquik-dev/x-api) for terminal workflows.
+- [Twitter CLI & X CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) and [X (Twitter) API alternative skill](https://github.com/Xquik-dev/x-api) for terminal workflows.
 - Twitter agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) & [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
 - [X (Twitter) API documentation source](https://github.com/Xquik-dev/xquik-docs) with every public page.
 - [Xquik X API & Twitter scraper](https://xquik.com) and the [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview).
