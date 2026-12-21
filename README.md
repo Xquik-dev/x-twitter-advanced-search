@@ -3,10 +3,11 @@
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-Xquik's X (Twitter) API takes these search operators too.
+Xquik's X (Twitter) data API takes these search operators too.
 
 Use Xquik's Twitter advanced search operators to search tweets & posts on X.
 Run advanced Twitter search in the search box, for Twitter OSINT or by API.
+Pay-as-you-go API reads cost $0.00015 per result.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -225,13 +226,15 @@ We leave out `near:` because its results were inconsistent in our tests.
 
 ## Run these searches through an API
 
-Run Twitter advanced search through Xquik's REST API, MCP server & Apify Actors.
+Run Twitter advanced search through Xquik's X (Twitter) data API, remote MCP server at `https://xquik.com/mcp`, & Apify Actors.
 Run any X (Twitter) search query to search tweets without a developer account.
-You pay only for delivered, unique posts that match your filters.
+Pay-as-you-go reads cost $0.00015 per result, and you pay only for delivered, unique posts that match your filters.
 
-- Read the [tweet search docs](https://docs.xquik.com/api-reference/x/search-tweets).
-- Browse all [Xquik docs](https://docs.xquik.com).
-- Create an API key on [API Keys](https://dashboard.xquik.com/en/api-keys) or start at [xquik.com](https://xquik.com).
+- Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup) and create an API key on [API Keys](https://dashboard.xquik.com/en/api-keys).
+- For accountless REST reads, start a prepaid [Guest Wallet](https://docs.xquik.com/guides/guest-wallets) from $10 or use per-call HTTP 402 reads with the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
+- Connect AI agents with the [MCP guide](https://docs.xquik.com/mcp/overview).
+- Read the [tweet search docs](https://docs.xquik.com/api-reference/x/search-tweets) & [X (Twitter) API pricing](https://docs.xquik.com/guides/billing).
+- Browse all [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt).
 
 ## How this list stays current
 
@@ -271,10 +274,11 @@ Open an [issue](https://github.com/Xquik-dev/x-twitter-advanced-search/issues/ne
 - [X (Twitter) scraper API & X (Twitter) MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST & Skill setup.
 - X (Twitter) API SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Python](https://github.com/Xquik-dev/x-twitter-scraper-python), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go) & [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby).
 - X (Twitter) API SDKs for [Java](https://github.com/Xquik-dev/x-twitter-scraper-java), [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp) & [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php).
-- [Twitter CLI & X CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) and [X (Twitter) API alternative skill](https://github.com/Xquik-dev/x-api) for terminal workflows.
+- [Twitter CLI & X (Twitter) CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) and [X (Twitter) API alternative skill](https://github.com/Xquik-dev/x-api) for terminal workflows.
 - Twitter agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) & [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
 - [X (Twitter) API documentation source](https://github.com/Xquik-dev/xquik-docs) with every public page.
 - [Xquik X API & Twitter scraper](https://xquik.com) and the [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview).
+- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
 ## License
 

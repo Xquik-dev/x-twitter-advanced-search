@@ -1,9 +1,10 @@
 cff-version: 1.2.0
 message: If you use this list of Twitter advanced search operators, cite it as below.
 type: dataset
-title: Twitter advanced search operators for X
+title: Twitter Advanced Search Operators for X (Twitter)
 abstract: >-
-  Twitter advanced search operators for X (Twitter) to search tweets by date.
+  Twitter advanced search operators for X (Twitter) to search tweets by date
+  in the X search box or through the Xquik X (Twitter) data API.
   Each operator has a tested example in the Latest & Top tabs.
   The operators.json file holds the same list for scripts.
   Xquik verifies every example by hand.
@@ -22,3 +23,5 @@ keywords:
   - x search operators
   - twitter search by date
   - search tweets by date
+  - X (Twitter) data API
+  - Xquik
