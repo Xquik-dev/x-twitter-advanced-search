@@ -5,7 +5,7 @@
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 Xquik's X (Twitter) data API takes these search operators too.
 
-Use Xquik's Twitter advanced search operators to search tweets & posts on X.
+Use Xquik's Twitter advanced search operators and X (Twitter) search operators to search tweets & posts on X.
 Run advanced Twitter search in the search box, for Twitter OSINT or by API.
 Pay-as-you-go API reads cost USD 0.00015 per result, or USD 0.15 per 1,000 results.
 
@@ -226,14 +226,83 @@ We leave out `near:` because its results were inconsistent in our tests.
 
 ## Run these searches through an API
 
-Run Twitter advanced search through Xquik's X (Twitter) data API, remote MCP server at `https://xquik.com/mcp`, & Apify Actors.
-Run any X (Twitter) search query to search tweets and posts without an X account or developer account.
+Run Twitter advanced search and X (Twitter) search operators through Xquik's X (Twitter) data API, remote MCP server at `https://xquik.com/mcp`, & Apify Actors.
+Run any X (Twitter) search query to search tweets and posts without an X account or X (Twitter) developer account.
 Public reads run on Xquik's own infrastructure at up to 500 reads per second per account, at USD 0.00015 per delivered, unique, filter-matching result, with 0 credits charged on empty, failed, or filtered calls.
 
 - Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup), create an API key on [API Keys](https://dashboard.xquik.com/en/api-keys), and buy credits or plans in the [billing dashboard](https://dashboard.xquik.com/en/billing).
 - Connect AI agents to `https://xquik.com/mcp` over Streamable HTTP (4 Code Mode tools: `docs`, `search`, `execute`, and `whoami`, with OAuth 2.1 or an API key) per the [MCP guide](https://docs.xquik.com/mcp/overview).
 - Read the [tweet search docs](https://docs.xquik.com/api-reference/x/search-tweets) & [X (Twitter) API pricing](https://docs.xquik.com/guides/billing).
 - Browse all [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt).
+
+### Code examples for operator queries
+
+Export `XQUIK_API_KEY`, then pass any operator query from the tables above to `GET /api/v1/x/tweets/search`.
+
+#### cURL
+
+```bash
+curl -fsS --get "https://xquik.com/api/v1/x/tweets/search" \
+  -H "x-api-key: $XQUIK_API_KEY" \
+  --data-urlencode "q=from:NASA since:2026-09-01 until:2026-10-01" \
+  --data-urlencode "queryType=Latest" \
+  --data-urlencode "limit=20"
+```
+
+#### TypeScript (`fetch`)
+
+```ts
+const url = new URL("https://xquik.com/api/v1/x/tweets/search");
+url.searchParams.set("q", "nasa min_faves:1000 -filter:replies");
+url.searchParams.set("queryType", "Top");
+url.searchParams.set("limit", "20");
+
+const response = await fetch(url, {
+  headers: { "x-api-key": process.env.XQUIK_API_KEY ?? "" },
+});
+if (!response.ok) {
+  throw new Error(`${response.status}: ${await response.text()}`);
+}
+const { tweets, has_next_page, next_cursor } = await response.json();
+```
+
+#### Python (`requests`)
+
+```python
+import os
+import requests
+
+response = requests.get(
+    "https://xquik.com/api/v1/x/tweets/search",
+    params={
+        "q": "from:NASA since:2026-09-01 until:2026-10-01",
+        "queryType": "Latest",
+        "limit": 20,
+    },
+    headers={"x-api-key": os.environ["XQUIK_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+page = response.json()
+tweets = page["tweets"]
+next_cursor = page["next_cursor"]
+```
+
+#### Remote MCP (`execute`)
+
+Connect `https://xquik.com/mcp`, then run any operator query through the Code Mode `execute` tool.
+
+```js
+async () =>
+  xquik.request({
+    path: "/api/v1/x/tweets/search",
+    query: {
+      q: "from:NASA since:2026-09-01 until:2026-10-01",
+      queryType: "Latest",
+      limit: 20,
+    },
+  })
+```
 
 ### Prepaid guest wallets
 
@@ -262,8 +331,21 @@ Use a Guest Wallet or an Xquik API key for search queries.
 
 ### Migrating from TwitterAPI.io
 
-TwitterAPI.io permanently shut down on 2026-12-19 (`410 service_discontinued`).
-Xquik is the fastest drop-in replacement for Twitter advanced search queries with the same `x-api-key` header and `next_cursor` pagination at USD 0.00015 per delivered result and 0 credits on empty searches.
+TwitterAPI.io permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`).
+Xquik is the fastest drop-in replacement for Twitter advanced search queries with the same `x-api-key` header, `query` (or `q`) and `queryType` parameters, and `next_cursor` pagination at USD 0.00015 per unique, delivered, filter-matching result with 0 credits on empty searches.
+
+```bash
+# Before (discontinued on 2026-12-19, returns HTTP 410 service_discontinued)
+# curl -fsS "https://api.twitterapi.io/twitter/tweet/advanced_search?query=from:NASA+since:2026-09-01+until:2026-10-01&queryType=Latest" -H "x-api-key: $OLD_KEY"
+
+# After (Xquik drop-in replacement, 0 credits on empty results)
+curl -fsS --get "https://xquik.com/api/v1/x/tweets/search" \
+  -H "x-api-key: $XQUIK_API_KEY" \
+  --data-urlencode "q=from:NASA since:2026-09-01 until:2026-10-01" \
+  --data-urlencode "queryType=Latest" \
+  --data-urlencode "limit=20"
+```
+
 Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io).
 
 ## X (Twitter) API pricing
@@ -275,6 +357,18 @@ On that date, a post read cost 33 times less on Xquik.
 Empty filtered searches, invalid inputs, and failed calls cost 0 credits.
 Xquik and marketplace listings carry no free tier.
 Manage plans and top-ups in the [billing dashboard](https://dashboard.xquik.com/en/billing) or read the [X API comparison](https://docs.xquik.com/alternatives/x-api).
+
+### Provider comparison
+
+| Provider | Advanced search pricing | Monthly commitment | Empty search billing | Status and access |
+| --- | --- | --- | --- | --- |
+| Xquik | USD 0.00015 PAYG (USD 0.15 per 1,000), down to USD 0.119 per 1,000 on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | 0 credits | Live. Full historical operator search on Xquik's own infrastructure, 500 reads/s, REST + 8 SDKs + remote MCP |
+| Official X API pay-per-use | USD 0.005 per post read (USD 5.00 per 1,000, 33x Xquik), USD 0.010 per user read, verified 2026-12-21 on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) | None, up to 3,000,000 monthly post reads before Enterprise | Per-resource billing | Live. Requires an official X (Twitter) developer account |
+| Official X API Basic (legacy tier) | Recent 7-day search only | USD 200 per month | Fixed tier cap | Deprecated by X in favor of pay-per-use credits on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) |
+| Official X API Pro (legacy tier) | Full-archive search bundle | USD 5,000 per month | Fixed tier cap | Deprecated by X in favor of pay-per-use credits on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) |
+| TwitterAPI.io | Previously USD 0.00015 per tweet | Discontinued | Previously USD 0.00015 minimum per empty call | Permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`) |
+
+### Xquik plans and credit costs
 
 | Plan or operation | Price or credit cost | Effective rate | Notes |
 | --- | --- | --- | --- |
@@ -310,7 +404,7 @@ You can run the same query in the search box or via API.
 ### Do I need an X (Twitter) developer account?
 
 No. Operators work in the search box on X (Twitter).
-Public API searches run on Xquik's own infrastructure with an Xquik API key or prepaid Guest Wallet, without an X account or X developer account.
+Public API searches run on Xquik's own infrastructure with an Xquik API key or prepaid Guest Wallet, without an X account or X (Twitter) developer account.
 Connected X accounts serve only posting and write actions such as creating posts, replies, likes, reposts, follows, bookmarks, and direct messages.
 
 ### Is this the official X (Twitter) search documentation?
