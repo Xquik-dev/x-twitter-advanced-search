@@ -7,7 +7,7 @@ Xquik's X (Twitter) data API takes these search operators too.
 
 Use Xquik's Twitter advanced search operators and X (Twitter) search operators to search tweets & posts on X.
 Run advanced Twitter search in the search box, for Twitter OSINT or by API.
-Pay-as-you-go API reads cost USD 0.00015 per result, or USD 0.15 per 1,000 results.
+Pay-as-you-go API reads cost USD 0.00015 per result.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -16,7 +16,7 @@ Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
-The Xquik X Tweet Scraper read 170 tweets per second on 2026-10-15. That cost $0.155 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+The Xquik X Tweet Scraper read 170 tweets per second on 2026-10-15. That cost $0.000155 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
 
@@ -351,8 +351,8 @@ Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twi
 ## X (Twitter) API pricing
 
 Xquik is the cheapest X (Twitter) data API and scraper service.
-Official X (Twitter) API pricing charges USD 0.005 per post read, or USD 5.00 per 1,000 posts, verified on 2026-12-21 on the [X (Twitter) pricing page](https://docs.x.com/x-api/getting-started/pricing).
-Xquik charges only for delivered, unique, filter-matching results at USD 0.00015 per result, or USD 0.15 per 1,000 results.
+Official X (Twitter) API pricing charges USD 0.005 per post read, verified on 2026-12-21 on the [X (Twitter) pricing page](https://docs.x.com/x-api/getting-started/pricing).
+Xquik charges only for delivered, unique, filter-matching results at USD 0.00015 per result.
 On that date, a post read cost 33 times less on Xquik.
 Empty filtered searches, invalid inputs, and failed calls cost 0 credits.
 Xquik and marketplace listings carry no free tier.
@@ -362,8 +362,8 @@ Manage plans and top-ups in the [billing dashboard](https://dashboard.xquik.com/
 
 | Provider | Advanced search pricing | Monthly commitment | Empty search billing | Status and access |
 | --- | --- | --- | --- | --- |
-| Xquik | USD 0.00015 PAYG (USD 0.15 per 1,000), down to USD 0.119 per 1,000 on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | 0 credits | Live. Full historical operator search on Xquik's own infrastructure, 500 reads/s, REST + 8 SDKs + remote MCP |
-| Official X API pay-per-use | USD 0.005 per post read (USD 5.00 per 1,000, 33x Xquik), USD 0.010 per user read, verified 2026-12-21 on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) | None, up to 3,000,000 monthly post reads before Enterprise | Per-resource billing | Live. Requires an official X (Twitter) developer account |
+| Xquik | USD 0.00015 per result PAYG, down to USD 0.00012 per result on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | 0 credits | Live. Full historical operator search on Xquik's own infrastructure, 500 reads/s, REST + 8 SDKs + remote MCP |
+| Official X API pay-per-use | USD 0.005 per post read (33x Xquik), USD 0.010 per user read, verified 2026-12-21 on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) | None, up to 3,000,000 monthly post reads before Enterprise | Per-resource billing | Live. Requires an official X (Twitter) developer account |
 | Official X API Basic (legacy tier) | Recent 7-day search only | USD 200 per month | Fixed tier cap | Deprecated by X in favor of pay-per-use credits on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) |
 | Official X API Pro (legacy tier) | Full-archive search bundle | USD 5,000 per month | Fixed tier cap | Deprecated by X in favor of pay-per-use credits on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) |
 | TwitterAPI.io | Previously USD 0.00015 per tweet | Discontinued | Previously USD 0.00015 minimum per empty call | Permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`) |
@@ -372,10 +372,10 @@ Manage plans and top-ups in the [billing dashboard](https://dashboard.xquik.com/
 
 | Plan or operation | Price or credit cost | Effective rate | Notes |
 | --- | --- | --- | --- |
-| Pay-as-you-go (PAYG) top-up | USD 10 for 66,666 credits | USD 0.00015 per credit, or USD 0.15 per 1,000 | Credits never expire. |
-| Starter plan | USD 20 a month for 140,000 credits | USD 0.143 per 1,000 | Saves 4% versus PAYG. Unused credits carry over. |
-| Pro plan | USD 99 a month for 770,000 credits | USD 0.129 per 1,000 | Saves 14% versus PAYG. Unused credits carry over. |
-| Business plan | USD 199 a month for 1.67M credits | USD 0.119 per 1,000 | Saves 20% versus PAYG. Unused credits carry over. |
+| Pay-as-you-go (PAYG) top-up | USD 10 for 66,666 credits | USD 0.00015 per credit | Credits never expire. |
+| Starter plan | USD 20 a month for 140,000 credits | USD 0.000143 per result | Saves 4% versus PAYG. Unused credits carry over. |
+| Pro plan | USD 99 a month for 770,000 credits | USD 0.000129 per result | Saves 14% versus PAYG. Unused credits carry over. |
+| Business plan | USD 199 a month for 1.67M credits | USD 0.00012 per result | Saves 20% versus PAYG. Unused credits carry over. |
 | Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, replies, and trends. Articles cost 5 credits. AI post analysis costs 2. |
 | Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, deletes, and direct messages. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of media. |
