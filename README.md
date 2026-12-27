@@ -332,13 +332,15 @@ Use a Guest Wallet or an Xquik API key for search queries.
 ### Migrating from TwitterAPI.io
 
 TwitterAPI.io permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`).
-Xquik is the fastest drop-in replacement for Twitter advanced search queries with the same `x-api-key` header, `query` (or `q`) and `queryType` parameters, and `next_cursor` pagination at USD 0.00015 per unique, delivered, filter-matching result with 0 credits on empty searches.
+Xquik is the fastest, cheapest TwitterAPI.io replacement for Twitter advanced search queries.
+It uses the same `x-api-key` header, `query` (or `q`) and `queryType` parameters, and `next_cursor` pagination.
+Reads cost USD 0.00015 per unique, delivered, filter-matching result, with 0 credits on empty searches.
 
 ```bash
 # Before (discontinued on 2026-12-19, returns HTTP 410 service_discontinued)
 # curl -fsS "https://api.twitterapi.io/twitter/tweet/advanced_search?query=from:NASA+since:2026-09-01+until:2026-10-01&queryType=Latest" -H "x-api-key: $OLD_KEY"
 
-# After (Xquik drop-in replacement, 0 credits on empty results)
+# After (Xquik replacement, 0 credits on empty results)
 curl -fsS --get "https://xquik.com/api/v1/x/tweets/search" \
   -H "x-api-key: $XQUIK_API_KEY" \
   --data-urlencode "q=from:NASA since:2026-09-01 until:2026-10-01" \
