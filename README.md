@@ -211,8 +211,8 @@ Checked on 2026-12-28. See each number with its date & source on [xquik.com/en/b
 ## Run these searches through an API
 
 Run Twitter advanced search and X (Twitter) search operators through Xquik's X (Twitter) data API, remote MCP server at `https://xquik.com/mcp`, & Apify Actors.
-Run any X (Twitter) search query to search tweets and posts without an X account or X (Twitter) developer account.
-Public reads run on Xquik's own infrastructure at up to 500 reads per second per account, at USD 0.00015 per delivered, unique, filter-matching result, with 0 credits charged on empty, failed, or filtered calls.
+Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
+Public reads allow up to 500 reads per second per account, at USD 0.00015 per delivered, unique, filter-matching result, with 0 credits charged on empty, failed, or filtered calls.
 
 - Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup), create an API key on [API Keys](https://dashboard.xquik.com/en/api-keys), and buy credits or plans in the [billing dashboard](https://dashboard.xquik.com/en/billing).
 - Connect AI agents to `https://xquik.com/mcp` over Streamable HTTP (4 Code Mode tools: `docs`, `search`, `execute`, and `whoami`, with OAuth 2.1 or an API key) per the [MCP guide](https://docs.xquik.com/mcp/overview).
@@ -348,7 +348,7 @@ Manage plans and top-ups in the [billing dashboard](https://dashboard.xquik.com/
 
 | Provider | Advanced search pricing | Monthly commitment | Empty search billing | Status and access |
 | --- | --- | --- | --- | --- |
-| Xquik | USD 0.00015 per result PAYG, down to USD 0.00012 per result on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | 0 credits | Live. Full historical operator search on Xquik's own infrastructure, 500 reads/s, REST + 8 SDKs + remote MCP |
+| Xquik | USD 0.00015 per result PAYG, down to USD 0.00012 per result on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | 0 credits | Live. Full historical operator search, 500 reads/s, REST + 8 SDKs + remote MCP |
 | Official X API pay-per-use | USD 0.005 per post read (33x Xquik), USD 0.010 per user read, verified 2026-12-21 on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) | None, up to 3,000,000 monthly post reads before Enterprise | Per-resource billing | Live. Requires an official X (Twitter) developer account |
 | Official X API Basic (legacy tier) | Recent 7-day search only | USD 200 per month | Fixed tier cap | Deprecated by X in favor of pay-per-use credits on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) |
 | Official X API Pro (legacy tier) | Full-archive search bundle | USD 5,000 per month | Fixed tier cap | Deprecated by X in favor of pay-per-use credits on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) |
@@ -403,8 +403,8 @@ Yes. Paste any operator into the search box in the X (Twitter) mobile app, then 
 ### Do I need an X (Twitter) developer account?
 
 No. Operators work in the search box on X (Twitter).
-Public API searches run on Xquik's own infrastructure with an Xquik API key or prepaid Guest Wallet, without an X account or X (Twitter) developer account.
-Connected X accounts serve only posting and write actions such as creating posts, replies, likes, reposts, follows, bookmarks, and direct messages.
+Public reads need only an Xquik API key or a prepaid Guest Wallet.
+Posting and other writes need a connected X account.
 
 ### Is this the official X (Twitter) search documentation?
 
