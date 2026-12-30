@@ -1,12 +1,14 @@
-# Twitter search operators for X (Twitter)
+# Twitter advanced search operators for X (Twitter)
 
-Use these 52 verified Twitter search operators to find tweets and posts in the X (Twitter) search box, in X advanced search, or through the Xquik API.
+Use these 52 verified Twitter advanced search operators to find tweets and posts in the X (Twitter) search box, in X advanced search, or through the Xquik API.
 
 Search tweets by date from 1 account by pasting this query into the X search box or [x.com/search-advanced](https://x.com/search-advanced).
 
 ```text
 from:NASA since:2026-09-01 until:2026-10-01
 ```
+
+## How to use Twitter advanced search
 
 Copy 1 of these searches to start.
 
@@ -179,7 +181,7 @@ We leave out `near:` because its results were inconsistent in our tests.
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-Xquik's X (Twitter) data API accepts all 52 working operators at USD 0.00015 per pay-as-you-go result.
+Xquik's X (Twitter) data API takes these search operators too.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -394,7 +396,7 @@ Combine it with `min_retweets:`, `min_replies:`, or `-min_faves:` for an upper l
 Ten operators returned no posts in our Latest and Top checks on 2026-11-23 and 2026-11-16: `filter:vine`, `filter:consumer_video`, `filter:pro_video`, `filter:news`, `retweets_of:`, `include:replies`, `source:`, `geocode:`, `within:`, and `card_name:`.
 Remove them from saved searches and scripts.
 
-### Do Twitter search operators work on mobile?
+### Do Twitter advanced search operators work on mobile?
 
 Yes. Paste any operator into the search box in the X (Twitter) mobile app, then pick Top or Latest, or open [x.com/search-advanced](https://x.com/search-advanced) in a mobile browser.
 
