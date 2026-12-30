@@ -1,79 +1,34 @@
 # Twitter advanced search operators for X (Twitter)
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+Use these 52 verified Twitter advanced search operators to find tweets and posts in the X (Twitter) search box, in X advanced search, or through the Xquik API.
 
-[Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-Xquik's X (Twitter) data API takes these search operators too.
-
-Use Xquik's Twitter advanced search operators and X (Twitter) search operators to search tweets & posts on X.
-Run advanced Twitter search in the search box, for Twitter OSINT or by API.
-Pay-as-you-go API reads cost USD 0.00015 per result.
-
-Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
-Most other Apify Actors charge before filtering or deduplication.
-Xquik charges only for delivered, unique, filter-matching results and never pads rows.
-Xquik is independent and not affiliated with X Corp.
-
-<!-- trust:win:start -->
-
-The Xquik X Tweet Scraper read 170 tweets per second on 2026-10-15. That cost $0.000155 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
-
-<!-- trust:win:end -->
-
-## How to use Twitter advanced search on X (Twitter)
-
-1. Open [x.com/search-advanced](https://x.com/search-advanced), or use the
-   search box on X (Twitter).
-2. Type your words, then add operators from the tables below.
-3. Separate operators with spaces. X (Twitter) returns the tweets & posts that match all of them.
-4. Put a hyphen before an operator to leave its matches out.
-5. Pick Latest for the newest posts, or Top for the most popular.
-
-Copy 1 of these searches to start.
-
-| You want                          | Search                                        |
-| --------------------------------- | --------------------------------------------- |
-| An account's posts from 1 month   | `from:NASA since:2026-09-01 until:2026-10-01` |
-| Popular posts without replies     | `nasa min_faves:1000 -filter:replies`         |
-| Posts from either of 2 accounts   | `from:NASA OR from:SpaceX`                    |
-| Images in 1 language              | `ramen lang:ja filter:images`                 |
-| An account's media posts          | `from:NASA filter:media`                      |
-| Every reply in 1 conversation     | `conversation_id:2109320622882873464`         |
+Search tweets by date from 1 account by pasting this query into the X search box or [x.com/search-advanced](https://x.com/search-advanced).
 
 ```text
 from:NASA since:2026-09-01 until:2026-10-01
 ```
 
-Next, see the [operator tables](#twitter-search-operators) or [tweet search docs](https://docs.xquik.com/api-reference/x/search-tweets).
+## How to use Twitter advanced search
 
-<!-- trust:start -->
+Copy 1 of these searches to start.
 
-## Benchmarks & usage
+| You want | Search |
+| --- | --- |
+| An account's posts from 1 month | `from:NASA since:2026-09-01 until:2026-10-01` |
+| Popular posts without replies | `nasa min_faves:1000 -filter:replies` |
+| Posts from either of 2 accounts | `from:NASA OR from:SpaceX` |
+| Images in 1 language | `ramen lang:ja filter:images` |
+| An account's media posts | `from:NASA filter:media` |
+| Every reply in 1 conversation | `conversation_id:2109320622882873464` |
 
-[![X (Twitter) scraper runs on Apify](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Fapify-runs.json)](https://apify.com/xquik)
-[![X (Twitter) tweet scraper rating on Apify](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Fapify-rating.json)](https://apify.com/xquik/x-tweet-scraper/reviews)
-
-- 18,000,000+ runs of Xquik's X (Twitter) scraper Actors on Apify ([source](https://apify.com/xquik)) <!-- trust:apify-runs 18570102 -->
-- 4.26 of 5 for the X Tweet Scraper from 20 Apify reviews ([source](https://apify.com/xquik/x-tweet-scraper/reviews)) <!-- trust:apify-rating 4.26 20 -->
-
-Checked on 2026-12-28. See each number with its date & source on [xquik.com/en/benchmarks](https://xquik.com/en/benchmarks) or as [JSON](https://xquik.com/trust.json).
-
-<!-- trust:end -->
+Separate operators with spaces so X (Twitter) matches all of them.
+Put a hyphen before an operator to exclude its matches, then pick Latest for newest posts or Top for popular posts.
+Jump to the [52 Twitter search operators](#twitter-search-operators), [date search rules](#twitter-search-by-date), [retired operators](#operators-x-no-longer-honors), or [API setup](#run-these-searches-through-an-api).
 
 ## Twitter search operators
 
-Last verified on 2026-11-23.
-We ran each example on X (Twitter) in the Latest & Top tabs.
-
-Each row has 1 example that we ran on X (Twitter).
-Latest & Top say whether the example returned matching posts in that tab.
-Verified is the day we last ran it.
-
-Combine operators with spaces. This search keeps popular posts & drops replies.
-
-```text
-nasa min_faves:1000 -filter:replies
-```
+Last verified on 2026-11-23 in the Latest and Top tabs on X (Twitter).
+Each row lists 1 tested example and whether it returned matching posts.
 
 ### Words and phrases
 
@@ -176,30 +131,27 @@ A filter keeps 1 kind of post. Write `filter:` & a name, such as
   to show reposts.
 - In Top, X (Twitter) can show the answered post above its matching reply.
 
-## Twitter search by date to find old tweets
+## Twitter search by date
 
-Use `since:` and `until:` to search Twitter by date & search old tweets.
-Combine `from:` with dates to find tweets & search tweets by date.
-This search returns 1 account's posts from 1 month.
+Use `since:` and `until:` to search Twitter by date and find old tweets.
+Combine `from:` with dates to search 1 account's posts in a date range.
 
 ```text
 from:NASA since:2026-09-01 until:2026-10-01
 ```
 
-- `since:` includes its day. `until:` leaves its day out.
+- `since:` includes its day, and `until:` excludes its day.
 - X (Twitter) reads both days in UTC.
-- For 1 full day, set `until:` to the next day, as in
-  `since:2026-10-01 until:2026-10-02`.
+- For 1 full day, set `until:` to the next day, as in `since:2026-10-01 until:2026-10-02`.
 - For an exact time, write `until:2026-01-01_00:00:00_UTC`.
-- `since_time:` & `until_time:` take Unix seconds.
+- `since_time:` and `until_time:` take Unix timestamps in seconds.
 - `within_time:2d` covers the last 2 days.
 
-## Twitter advanced search on mobile
+## X advanced search on mobile
 
-Operators belong to X (Twitter) search itself, not to the advanced search form.
-Type or paste them into the search box on your phone.
-Then pick Top or Latest.
-The form at x.com/search-advanced also opens in a phone browser.
+Operators belong to X (Twitter) search itself, not only to the web form.
+Type or paste any query into the search box in the X mobile app, then pick Top or Latest.
+The form at [x.com/search-advanced](https://x.com/search-advanced) also opens in a phone browser.
 
 ```text
 ramen lang:ja filter:images
@@ -224,11 +176,43 @@ We leave out `near:` because its results were inconsistent in our tests.
 | `within:` | The radius of a search near a place. | `coffee near:tokyo within:10km` | 2026-11-23 |
 | `card_name:` | Posts with a card of the named type, such as a poll. | `vote card_name:poll2choice_text_only` | 2026-11-16 |
 
+## Xquik demo
+
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
+[Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
+Xquik's X (Twitter) data API takes these search operators too.
+
+Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
+Most other Apify Actors charge before filtering or deduplication.
+Xquik charges only for delivered, unique, filter-matching results and never pads rows.
+Xquik is independent and not affiliated with X Corp.
+
+<!-- trust:win:start -->
+
+The Xquik X Tweet Scraper read 170 tweets per second on 2026-10-15. That cost $0.000155 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+
+<!-- trust:win:end -->
+
+<!-- trust:start -->
+
+## Benchmarks & usage
+
+[![X (Twitter) scraper runs on Apify](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Fapify-runs.json)](https://apify.com/xquik)
+[![X (Twitter) tweet scraper rating on Apify](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Fapify-rating.json)](https://apify.com/xquik/x-tweet-scraper/reviews)
+
+- 18,000,000+ runs of Xquik's X (Twitter) scraper Actors on Apify ([source](https://apify.com/xquik)) <!-- trust:apify-runs 18570102 -->
+- 4.26 of 5 for the X Tweet Scraper from 20 Apify reviews ([source](https://apify.com/xquik/x-tweet-scraper/reviews)) <!-- trust:apify-rating 4.26 20 -->
+
+Checked on 2026-12-28. See each number with its date & source on [xquik.com/en/benchmarks](https://xquik.com/en/benchmarks) or as [JSON](https://xquik.com/trust.json).
+
+<!-- trust:end -->
+
 ## Run these searches through an API
 
 Run Twitter advanced search and X (Twitter) search operators through Xquik's X (Twitter) data API, remote MCP server at `https://xquik.com/mcp`, & Apify Actors.
-Run any X (Twitter) search query to search tweets and posts without an X account or X (Twitter) developer account.
-Public reads run on Xquik's own infrastructure at up to 500 reads per second per account, at USD 0.00015 per delivered, unique, filter-matching result, with 0 credits charged on empty, failed, or filtered calls.
+Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
+Public reads allow up to 500 reads per second per account, at USD 0.00015 per delivered, unique, filter-matching result, with 0 credits charged on empty, failed, or filtered calls.
 
 - Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup), create an API key on [API Keys](https://dashboard.xquik.com/en/api-keys), and buy credits or plans in the [billing dashboard](https://dashboard.xquik.com/en/billing).
 - Connect AI agents to `https://xquik.com/mcp` over Streamable HTTP (4 Code Mode tools: `docs`, `search`, `execute`, and `whoami`, with OAuth 2.1 or an API key) per the [MCP guide](https://docs.xquik.com/mcp/overview).
@@ -364,7 +348,7 @@ Manage plans and top-ups in the [billing dashboard](https://dashboard.xquik.com/
 
 | Provider | Advanced search pricing | Monthly commitment | Empty search billing | Status and access |
 | --- | --- | --- | --- | --- |
-| Xquik | USD 0.00015 per result PAYG, down to USD 0.00012 per result on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | 0 credits | Live. Full historical operator search on Xquik's own infrastructure, 500 reads/s, REST + 8 SDKs + remote MCP |
+| Xquik | USD 0.00015 per result PAYG, down to USD 0.00012 per result on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | 0 credits | Live. Full historical operator search, 500 reads/s, REST + 8 SDKs + remote MCP |
 | Official X API pay-per-use | USD 0.005 per post read (33x Xquik), USD 0.010 per user read, verified 2026-12-21 on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) | None, up to 3,000,000 monthly post reads before Enterprise | Per-resource billing | Live. Requires an official X (Twitter) developer account |
 | Official X API Basic (legacy tier) | Recent 7-day search only | USD 200 per month | Fixed tier cap | Deprecated by X in favor of pay-per-use credits on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) |
 | Official X API Pro (legacy tier) | Full-archive search bundle | USD 5,000 per month | Fixed tier cap | Deprecated by X in favor of pay-per-use credits on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) |
@@ -378,87 +362,74 @@ Manage plans and top-ups in the [billing dashboard](https://dashboard.xquik.com/
 | Starter plan | USD 20 a month for 140,000 credits | USD 0.000143 per result | Saves 4% versus PAYG. Unused credits carry over. |
 | Pro plan | USD 99 a month for 770,000 credits | USD 0.000129 per result | Saves 14% versus PAYG. Unused credits carry over. |
 | Business plan | USD 199 a month for 1.67M credits | USD 0.00012 per result | Saves 20% versus PAYG. Unused credits carry over. |
-| Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, replies, and trends. Articles cost 5 credits. AI post analysis costs 2. |
+| Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, and replies. Articles cost 5 credits. AI post analysis costs 2. |
+| Trends (`GET /api/v1/x/trends`) | 1 credit per request | USD 0.00015 PAYG | Up to 50 trends per request. |
 | Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, deletes, and direct messages. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of media. |
-| Active 1-second monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Stored events and signed webhook deliveries included. |
-| Empty, failed, or filtered calls | 0 credits | USD 0 | Bad input, empty searches, and retries cost zero. |
+| Active monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Active account monitors check every 1 to 3 seconds for accounts that posted within 2 hours and about every 10 seconds for quieter accounts. Post monitors check every 2 to 4 seconds, and keyword searches can take an hour or more between checks. Stored events and signed webhook deliveries are included. |
+| Empty, failed, or filtered calls | 0 credits | USD 0 | Bad input, empty searches, and failed requests cost zero. |
 
 ## How this list stays current
 
-- We run every example again by hand, with no fixed schedule.
-- Each run updates the Verified day of every operator.
-- We review an operator that changed before its row changes.
-- [operators.json](operators.json) holds the same data for scripts.
+We rerun every example by hand on no fixed schedule, update each Verified date, and publish the machine-readable list in [operators.json](operators.json).
 
 ## Questions
 
 ### How do I search Twitter by date?
 
 Add `since:YYYY-MM-DD` and `until:YYYY-MM-DD` to your X (Twitter) search query.
-Set `until:` to the next day because `until:` excludes that date.
+X (Twitter) reads both dates in UTC, includes `since:`, and excludes `until:`, so set `until:` to the next day for 1 full day.
+Use `until:YYYY-MM-DD_HH:MM:SS_UTC`, `since_time:`, or `until_time:` for exact times.
 
-### How to search tweets by date and find old tweets?
+### How do I search tweets from 1 account?
 
-Pair `from:` with `since:` and `until:` to find old tweets from 1 account.
-You can run the same query in the search box or via API.
+Use `from:username` without `@`, such as `from:NASA`.
+Pair it with `since:` and `until:` to find old tweets from that account in the search box or API.
+
+### How do I filter tweets by minimum likes?
+
+Add `min_faves:` followed by a number, such as `nasa min_faves:1000`, to keep posts with at least that many likes.
+Combine it with `min_retweets:`, `min_replies:`, or `-min_faves:` for an upper limit.
+
+### Which Twitter search operators stopped working?
+
+Ten operators returned no posts in our Latest and Top checks on 2026-11-23 and 2026-11-16: `filter:vine`, `filter:consumer_video`, `filter:pro_video`, `filter:news`, `retweets_of:`, `include:replies`, `source:`, `geocode:`, `within:`, and `card_name:`.
+Remove them from saved searches and scripts.
+
+### Do Twitter advanced search operators work on mobile?
+
+Yes. Paste any operator into the search box in the X (Twitter) mobile app, then pick Top or Latest, or open [x.com/search-advanced](https://x.com/search-advanced) in a mobile browser.
 
 ### Do I need an X (Twitter) developer account?
 
 No. Operators work in the search box on X (Twitter).
-Public API searches run on Xquik's own infrastructure with an Xquik API key or prepaid Guest Wallet, without an X account or X (Twitter) developer account.
-Connected X accounts serve only posting and write actions such as creating posts, replies, likes, reposts, follows, bookmarks, and direct messages.
+Public reads need only an Xquik API key or a prepaid Guest Wallet.
+Posting and other writes need a connected X account.
 
 ### Is this the official X (Twitter) search documentation?
 
-No. Xquik tested these operators on X (Twitter) & maintains this list.
+No. Xquik tests these operators on X (Twitter) and maintains this list.
 
 ## Report a change
 
-Did an operator stop working, or did we miss 1?
-Open an [issue](https://github.com/Xquik-dev/x-twitter-advanced-search/issues/new) with the search you ran & what X (Twitter) returned.
+Open an [issue](https://github.com/Xquik-dev/x-twitter-advanced-search/issues/new) with the search you ran and what X (Twitter) returned.
 
 ## Create a support ticket
 
-AI agents can always open an Xquik Support ticket through REST or MCP.
-Report issues you or your user encounter, or request a feature.
-Examples include errors, bugs, missing data, slow responses & unclear docs.
+After user approval, agents can open an Xquik Support ticket through REST with a full-access API key or through an authorized MCP connection.
 
-Get the user's approval before sending a report or reading private replies.
-Use a full-access Xquik API key for REST or an authorized MCP connection.
+1. Send `POST /api/v1/support/tickets` with `subject` of 1 to 500 characters and `body` of 1 to 10,000 characters. Reuse an optional random UUID `Idempotency-Key` only on identical retries.
+2. Save `publicId`, or `public_id` in MCP, as `{id}` and poll `GET /api/v1/support/tickets/{id}`.
+3. Send follow-ups to `POST /api/v1/support/tickets/{id}/messages` with a `body` field.
 
-1. Send `POST /api/v1/support/tickets` with JSON fields `subject` & `body`.
-2. Save the ticket's `publicId` as `{id}`. MCP returns `public_id`.
-3. Check status & replies with `GET /api/v1/support/tickets/{id}`.
-4. Add details with `POST /api/v1/support/tickets/{id}/messages` & a JSON `body` field.
-
-Use 1 to 500 characters for `subject` & 1 to 10,000 for `body`.
-Neither field can be blank.
-Include these details in `body` when available.
-
-- The user's goal, expected result & steps to reproduce the issue
-- The endpoint, MCP tool or Actor name & sanitized inputs
-- The `x-request-id` response header, run ID & elapsed time
-- The HTTP status, error message & relevant response body
-
-Remove API keys, credentials, cookies & private data before sharing.
-
-The REST `Idempotency-Key` header is optional.
-Use a random UUID per ticket or reply.
-Reuse it only when retrying identical text & attachments.
-Never log the key or put it in the report.
-MCP sets this header automatically.
+Include your goal, expected result, steps, endpoint or tool, sanitized inputs, `x-request-id`, run ID, HTTP status, and error body, with all credentials removed.
 
 ## More Xquik tools
 
-- [X (Twitter) scraper API & X (Twitter) MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST & Skill setup.
-- X (Twitter) API SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Python](https://github.com/Xquik-dev/x-twitter-scraper-python), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go) & [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby).
-- X (Twitter) API SDKs for [Java](https://github.com/Xquik-dev/x-twitter-scraper-java), [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp) & [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php).
-- [Twitter CLI & X (Twitter) CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) and [X (Twitter) API alternative skill](https://github.com/Xquik-dev/x-api) for terminal workflows.
-- Twitter agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) & [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
-- [X (Twitter) API documentation source](https://github.com/Xquik-dev/xquik-docs) with every public page.
-- [Xquik X API & Twitter scraper](https://xquik.com) and the [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview).
-- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
+- [X (Twitter) scraper API and MCP server](https://github.com/Xquik-dev/x-twitter-scraper)
+- SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Python](https://github.com/Xquik-dev/x-twitter-scraper-python), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go), [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby), [Java](https://github.com/Xquik-dev/x-twitter-scraper-java), [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp), and [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php)
+- [Twitter CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli), [X API migration skill](https://github.com/Xquik-dev/x-api), [OpenClaw plugin](https://github.com/Xquik-dev/tweetclaw), and [Hermes Agent plugin](https://github.com/Xquik-dev/hermes-tweet)
+- [Xquik docs source](https://github.com/Xquik-dev/xquik-docs), [Xquik home](https://xquik.com), [API overview](https://docs.xquik.com/api-reference/overview), [docs](https://docs.xquik.com), [xquik.com/llms.txt](https://xquik.com/llms.txt), and [docs.xquik.com/llms.txt](https://docs.xquik.com/llms.txt)
 
 ## License
 
