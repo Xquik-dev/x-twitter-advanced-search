@@ -49,7 +49,7 @@ Each row lists 1 tested example and whether it returned matching posts.
 | `from:` | Posts sent by the account. | `from:NASA` | Yes | Yes | 2026-11-23 |
 | `to:` | Posts addressed to the account, such as replies to it. | `to:NASA` | Yes | Yes | 2026-11-23 |
 | `@` | Posts that mention the account. | `@NASA` | Yes | Yes | 2026-11-23 |
-| `list:` | Posts by members of a public List. Use the List ID. | `list:1261769117331345415` | Yes | Yes | 2026-11-23 |
+| `list:` | Posts by members of an X List. Use the List ID. | `list:1261769117331345415` | Yes | Yes | 2026-11-23 |
 | `filter:verified` | Posts by verified accounts. | `nasa filter:verified` | Yes | Yes | 2026-11-23 |
 | `filter:blue_verified` | Posts by accounts with a blue checkmark. | `nasa filter:blue_verified` | Yes | Yes | 2026-11-23 |
 
@@ -211,8 +211,8 @@ Checked on 2026-12-28. See each number with its date & source on [xquik.com/en/b
 ## Run these searches through an API
 
 Run Twitter advanced search and X (Twitter) search operators through Xquik's X (Twitter) data API, remote MCP server at `https://xquik.com/mcp`, & Apify Actors.
-Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
-Public reads allow up to 500 reads per second per account, at USD 0.00015 per delivered, unique, filter-matching result, with 0 credits charged on empty, failed, or filtered calls.
+Reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
+Reads allow up to 500 reads per second per account, at USD 0.00015 per delivered, unique, filter-matching result, with 0 credits charged on empty, failed, or filtered calls.
 
 - Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup), create an API key on [API Keys](https://dashboard.xquik.com/en/api-keys), and buy credits or plans in the [billing dashboard](https://dashboard.xquik.com/en/billing).
 - Connect AI agents to `https://xquik.com/mcp` over Streamable HTTP (4 Code Mode tools: `docs`, `search`, `execute`, and `whoami`, with OAuth 2.1 or an API key) per the [MCP guide](https://docs.xquik.com/mcp/overview).
@@ -362,7 +362,7 @@ Manage plans and top-ups in the [billing dashboard](https://dashboard.xquik.com/
 | Starter plan | USD 20 a month for 140,000 credits | USD 0.000143 per result | Saves 4% versus PAYG. Unused credits carry over. |
 | Pro plan | USD 99 a month for 770,000 credits | USD 0.000129 per result | Saves 14% versus PAYG. Unused credits carry over. |
 | Business plan | USD 199 a month for 1.67M credits | USD 0.00012 per result | Saves 20% versus PAYG. Unused credits carry over. |
-| Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, and replies. Articles cost 5 credits. AI post analysis costs 2. |
+| Reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, and replies. Articles cost 5 credits. AI post analysis costs 2. |
 | Trends (`GET /api/v1/x/trends`) | 1 credit per request | USD 0.00015 PAYG | Up to 50 trends per request. |
 | Standard writes and DMs | 10 credits per call | USD 0.0015 PAYG | Likes, reposts, follows, bookmarks, deletes, and direct messages. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of media. |
@@ -404,7 +404,7 @@ Yes. Paste any operator into the search box in the X (Twitter) mobile app, then 
 ### Do I need an X (Twitter) developer account?
 
 No. Operators work in the search box on X (Twitter).
-Public reads need only an Xquik API key or a prepaid Guest Wallet.
+Reads need only an Xquik API key or a prepaid Guest Wallet.
 Posting and other writes need a connected X account.
 
 ### Is this the official X (Twitter) search documentation?
