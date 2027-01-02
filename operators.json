@@ -93,7 +93,7 @@
         },
         {
           "operator": "list:",
-          "does": "Posts by members of a public List. Use the List ID.",
+          "does": "Posts by members of an X List. Use the List ID.",
           "example": "list:1261769117331345415",
           "latest": true,
           "top": true,
