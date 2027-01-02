@@ -183,7 +183,7 @@ We leave out `near:` because its results were inconsistent in our tests.
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 Xquik's X (Twitter) data API takes these search operators too.
 
-Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
+Xquik is a pay-per-result X (Twitter) data API and scraper service billed per unique delivered row.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 Xquik is independent and not affiliated with X Corp.
@@ -316,7 +316,7 @@ Use a Guest Wallet or an Xquik API key for search queries.
 ### Migrating from TwitterAPI.io
 
 TwitterAPI.io permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`).
-Xquik is the fastest, cheapest TwitterAPI.io replacement for Twitter advanced search queries.
+Xquik is a pay-per-result TwitterAPI.io replacement for Twitter advanced search queries.
 It uses the same `x-api-key` header, `query` (or `q`) and `queryType` parameters, and `next_cursor` pagination.
 Reads cost USD 0.00015 per unique, delivered, filter-matching result, with 0 credits on empty searches.
 
@@ -336,7 +336,7 @@ Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twi
 
 ## X (Twitter) API pricing
 
-Xquik is the cheapest X (Twitter) data API and scraper service.
+Xquik is a pay-per-result X (Twitter) data API and scraper service.
 Official X (Twitter) API pricing charges USD 0.005 per post read, verified on 2026-12-21 on the [X (Twitter) pricing page](https://docs.x.com/x-api/getting-started/pricing).
 Xquik charges only for delivered, unique, filter-matching results at USD 0.00015 per result.
 On that date, a post read cost 33 times less on Xquik.
